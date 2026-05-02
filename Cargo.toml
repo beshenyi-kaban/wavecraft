@@ -1,0 +1,28 @@
+[package]
+name = "wavecraft"
+version = "0.4.2"
+edition = "2021"
+rust-version = "1.74"
+description = "A pragmatic digital signal processing toolkit: windowing, FIR/IIR filters, FFT, resampling and level metering."
+license = "Apache-2.0"
+repository = "https://example.com/wavecraft"
+keywords = ["dsp", "audio", "fft", "filter", "signal"]
+categories = ["multimedia::audio", "science", "mathematics"]
+
+[lib]
+name = "wavecraft"
+path = "src/lib.rs"
+
+[features]
+default = ["std"]
+std = []
+
+[dev-dependencies]
+
+[[example]]
+name = "biquad_demo"
+path = "examples/biquad_demo.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
